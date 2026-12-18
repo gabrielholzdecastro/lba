@@ -551,7 +551,7 @@ function app() {
           mes: `${m.abrev}/${ano}`,
           data: p.anos[ano][m.num].data,
         }))
-      )).sort((a, b) => ordem(a.data).localeCompare(ordem(b.data)))
+      )).sort((a, b) => ordem(b.data).localeCompare(ordem(a.data)))
     },
 
     copiarMensagemWpp() {
