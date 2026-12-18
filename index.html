@@ -470,6 +470,7 @@ function app() {
     salvando: false,
     alterado: false,
     erro: null,
+    falhaCarga: false,
     gastos: [],
     pessoas: [],
     historico: [],
@@ -484,7 +485,8 @@ function app() {
         this.gastos    = dados.gastos    ?? []
         this.historico = dados.historico ?? []
       } catch (e) {
-        this.erro = 'Não foi possível carregar os dados. Verifique as credenciais do JSONBin.'
+        this.falhaCarga = true
+        this.erro = 'Não foi possível carregar os dados.'
       } finally {
         this.carregando = false
       }
@@ -589,7 +591,7 @@ function app() {
     },
 
     async salvar() {
-      if (!this.alterado || this.salvando) return
+      if (!this.alterado || this.salvando || this.falhaCarga) return
       this.salvando = true
       this.erro = null
       try {

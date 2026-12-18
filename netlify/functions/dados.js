@@ -7,6 +7,8 @@ exports.handler = async (event) => {
     const res = await fetch(`${url}/latest`, {
       headers: { 'X-Master-Key': key },
     })
+    // sem isto, uma falha do JSONBin vira lista vazia e o próximo salvar apaga tudo
+    if (!res.ok) return { statusCode: 502, body: 'Erro ao ler o JSONBin' }
     const json = await res.json()
     const record = json.record ?? {}
     return {
