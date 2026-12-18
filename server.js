@@ -1,5 +1,4 @@
 // Servidor da VPS: entrega o index.html e guarda os dados em SQLite.
-// O netlify/functions/dados.js só é usado pelo site antigo no Netlify.
 const http = require('http')
 const fs = require('fs')
 const { DatabaseSync } = require('node:sqlite')
