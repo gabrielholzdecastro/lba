@@ -1,0 +1,16 @@
+# Deploy pelo Coolify (proxy Traefik). O domínio do serviço app é definido na tela do Coolify: https://<domínio>:3000.
+name: lba
+services:
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    volumes:
+      - data:/data
+      - backup:/backup
+    mem_limit: 1g
+    cpus: 1
+# Volumes criados pelo compose antigo (projeto lba). Externos: o Coolify não os renomeia.
+volumes:
+  data: { external: true, name: lba_data }
+  backup: { external: true, name: lba_backup }
