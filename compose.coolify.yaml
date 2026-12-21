@@ -1,4 +1,5 @@
 # Deploy pelo Coolify (proxy Traefik). O domínio do serviço app é definido na tela do Coolify: https://<domínio>:3000.
+# Push em main faz deploy sozinho (recurso lba, projeto vps). Sem variáveis de ambiente.
 name: lba
 services:
   app:
